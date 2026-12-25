@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: harxora-voiceai
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: TOKEN_SECRET
+        generateValue: true
