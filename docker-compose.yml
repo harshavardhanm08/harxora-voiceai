@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      # Set these in a local .env file next to this compose file, or in
+      # your host's secret store. Never commit real values.
+      SARVAM_API_KEY: ${SARVAM_API_KEY:?set SARVAM_API_KEY}
+      TOKEN_SECRET: ${TOKEN_SECRET:?set TOKEN_SECRET to 32+ characters}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+    volumes:
+      - app-data:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  # Optional: automatic HTTPS in front of the app. Point your domain's
+  # DNS at this server, set DOMAIN in .env, and uncomment.
+  # caddy:
+  #   image: caddy:2-alpine
+  #   restart: unless-stopped
+  #   ports: ["80:80", "443:443"]
+  #   environment:
+  #     DOMAIN: ${DOMAIN}
+  #   command: caddy reverse-proxy --from ${DOMAIN} --to app:8000
+  #   volumes: [caddy-data:/data]
+
+volumes:
+  app-data:
+  # caddy-data:
