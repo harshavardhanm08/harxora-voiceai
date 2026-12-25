@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harxora VoiceAI</title>
+<meta name="description" content="Talk in your language. Be heard in theirs. Two-person voice translation in Telugu, Hindi and English.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23e86a17'/%3E%3Cpath d='M30 35v30M45 25v50M60 35v30M75 42v16' stroke='white' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<main id="join-screen" class="screen">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><rect width="100" height="100" rx="24"/><path d="M30 35v30M45 25v50M60 35v30M75 42v16"/></svg>
+  </div>
+  <h1>Harxora VoiceAI</h1>
+  <p class="tagline">Talk in your language. Be heard in theirs.</p>
+
+  <form id="join-form">
+    <label for="name-input">Your name</label>
+    <input id="name-input" type="text" maxlength="40" autocomplete="name" placeholder="e.g. Harsha" required>
+
+    <fieldset>
+      <legend>I speak</legend>
+      <div class="languages">
+        <label class="language">
+          <input type="radio" name="language" value="te-IN">
+          <span class="native">తెలుగు</span><span class="english">Telugu</span>
+        </label>
+        <label class="language">
+          <input type="radio" name="language" value="hi-IN">
+          <span class="native">हिन्दी</span><span class="english">Hindi</span>
+        </label>
+        <label class="language">
+          <input type="radio" name="language" value="en-IN" checked>
+          <span class="native">English</span><span class="english">English</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <label for="code-input">Room code <span class="hint">(leave empty to start a room)</span></label>
+    <input id="code-input" type="text" maxlength="6" autocapitalize="characters"
+           autocomplete="off" placeholder="e.g. K7PX2Q">
+
+    <div id="rejoin-box" hidden>
+      <button type="button" id="rejoin-button"></button>
+    </div>
+
+    <p id="join-error" class="error" role="alert" hidden></p>
+    <!-- Enabled by app.js once scripts load, so an early tap on a slow
+         connection cannot submit the form natively and reload. -->
+    <button id="join-button" type="submit" disabled>Start talking</button>
+  </form>
+
+  <ol class="how">
+    <li><strong>1</strong> Start a room and share the link</li>
+    <li><strong>2</strong> Hold the button and speak</li>
+    <li><strong>3</strong> They hear it in their language</li>
+  </ol>
+</main>
+
+<main id="room-screen" class="screen" hidden>
+  <header class="topbar">
+    <button id="copy-link" type="button" title="Copy invite link">
+      Room <strong id="room-code"></strong> <span aria-hidden="true">⧉</span>
+    </button>
+    <span id="connection-status" class="status">Connecting…</span>
+    <button id="leave-button" type="button" title="Leave room" aria-label="Leave room">✕</button>
+  </header>
+
+  <section id="people" aria-label="People in this room"></section>
+
+  <section id="transcript" aria-live="polite">
+    <p id="empty-hint">Hold the button below and speak. Your words appear here,
+      and the other person hears them in their language.</p>
+  </section>
+
+  <div id="notice" hidden>
+    <p id="notice-text"></p>
+    <div id="notice-buttons"></div>
+  </div>
+
+  <footer class="dock">
+    <p id="talk-status">Ready</p>
+    <button id="talk-button" type="button" aria-label="Hold to talk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2z"/></svg>
+    </button>
+    <p class="hint">Hold to talk, release to send</p>
+  </footer>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
