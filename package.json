@@ -1,0 +1,8 @@
+{
+  "name": "harxora-voiceai",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/js/*.test.mjs"
+  },
+  "type": "module"
+}
